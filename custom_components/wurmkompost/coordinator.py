@@ -64,6 +64,7 @@ from .const import (
     FORECAST_FREEZE,
     FORECAST_HEAT,
     FORECAST_HEAT_DEATH,
+    FORECAST_INDOOR,
     FORECAST_LABELS,
     FORECAST_NONE,
     HUMIDITY_COLORS,
@@ -100,6 +101,7 @@ from .const import (
     STATUS_UNKNOWN,
     STATUS_WARM,
     SUN_EXPOSURE_FULL_SUN,
+    SUN_EXPOSURE_INDOOR,
     SUN_EXPOSURE_LABELS,
     SUN_EXPOSURE_PARTIAL_SHADE,
     SUN_EXPOSURE_SHADE,
@@ -332,6 +334,11 @@ class WurmKompostCoordinator(DataUpdateCoordinator[WurmKompostData]):
             hours_to_forecast_min = _hours_until(min_item[0])
             hours_to_forecast_max = _hours_until(max_item[0])
             forecast_warning_key = self._classify_forecast(forecast_min_c, forecast_max_c)
+
+        # Indoors (winter quarters) the outdoor weather does not reach the bin:
+        # keep the forecast values for information, but never warn from them.
+        if exposure == SUN_EXPOSURE_INDOOR:
+            forecast_warning_key = FORECAST_INDOOR
 
         return WurmKompostData(
             compost_name=self.compost_name,

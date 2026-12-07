@@ -65,7 +65,8 @@
       "options": {
         "shade": "Shade",
         "partial_shade": "Partial shade",
-        "full_sun": "Full sun"
+        "full_sun": "Full sun",
+        "indoor": "Winter quarters (indoors)"
       }
     }
   }

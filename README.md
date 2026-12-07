@@ -4,6 +4,11 @@ HACS Custom Integration für Home Assistant Core / Container / OS.
 
 Diese Integration bewertet **Temperatur und Feuchtigkeit** in deinem Wurmgefäß und kombiniert die Werte mit der Wettervorhersage **inklusive Sonnen-Uplift**, um frühzeitig vor Kälte, Hitze, Vertrocknung und Staunässe zu warnen.
 
+## Neu in Version 0.5.0
+
+- Neuer Standort **„Winterquartier (drinnen)“** im Dropdown „Standort des Komposts“: Die Wettervorhersage löst dann keine Kälte-/Hitze-Vorwarnungen mehr aus (Wetterwarnung zeigt „Winterquartier“). Frost-/Hitzealarme aus dem Temperaturfühler bleiben aktiv.
+- Fix: Optionen-Dialog stürzte mit neueren Home-Assistant-Versionen ab (0.4.2)
+
 ## Neu in Version 0.4.1
 
 - Realistischere Default-Schwellen für Luftfeuchte-Sensoren in der Kiste (`air_in_bin`): Wohlfühlbereich jetzt 65–92 % statt 85–95 %, weil ein belüfteter Behälter über feuchtem Substrat normal bei 65–80 % RH liegt

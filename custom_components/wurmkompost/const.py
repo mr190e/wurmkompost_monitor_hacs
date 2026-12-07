@@ -44,11 +44,13 @@ HUMIDITY_TYPE_LABELS: dict[str, str] = {
 SUN_EXPOSURE_SHADE = "shade"
 SUN_EXPOSURE_PARTIAL_SHADE = "partial_shade"
 SUN_EXPOSURE_FULL_SUN = "full_sun"
+SUN_EXPOSURE_INDOOR = "indoor"
 
 SUN_EXPOSURE_LABELS: dict[str, str] = {
     SUN_EXPOSURE_SHADE: "Schatten",
     SUN_EXPOSURE_PARTIAL_SHADE: "Halbschatten",
     SUN_EXPOSURE_FULL_SUN: "Volle Sonne",
+    SUN_EXPOSURE_INDOOR: "Winterquartier (drinnen)",
 }
 
 DEFAULT_COMPOST_NAME = "Wurmkompost"
@@ -152,6 +154,7 @@ FORECAST_COLD = "kaeltewarnung"
 FORECAST_FREEZE = "frostwarnung"
 FORECAST_HEAT = "hitzewarnung"
 FORECAST_HEAT_DEATH = "extreme_hitzewarnung"
+FORECAST_INDOOR = "winterquartier"
 
 MOOD_FREEZE = "erfrierend"
 MOOD_COLD = "frierend"
@@ -198,6 +201,7 @@ FORECAST_ORDER = [
     FORECAST_FREEZE,
     FORECAST_HEAT,
     FORECAST_HEAT_DEATH,
+    FORECAST_INDOOR,
 ]
 
 STATUS_LABELS: dict[str, str] = {
@@ -400,6 +404,7 @@ FORECAST_LABELS: dict[str, str] = {
     FORECAST_FREEZE: "Frostwarnung",
     FORECAST_HEAT: "Hitzewarnung",
     FORECAST_HEAT_DEATH: "Extreme Hitzewarnung",
+    FORECAST_INDOOR: "Winterquartier",
 }
 
 FORECAST_ICONS: dict[str, str] = {
@@ -408,4 +413,5 @@ FORECAST_ICONS: dict[str, str] = {
     FORECAST_FREEZE: "mdi:snowflake-alert",
     FORECAST_HEAT: "mdi:weather-sunny-alert",
     FORECAST_HEAT_DEATH: "mdi:fire-alert",
+    FORECAST_INDOOR: "mdi:home-thermometer",
 }
