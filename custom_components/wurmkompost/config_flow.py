@@ -160,14 +160,14 @@ class WurmKompostConfigFlow(ConfigFlow, domain=DOMAIN):
     @callback
     def async_get_options_flow(config_entry):
         """Create the options flow."""
-        return WurmKompostOptionsFlow(config_entry)
+        return WurmKompostOptionsFlow()
 
 
 class WurmKompostOptionsFlow(OptionsFlow):
-    """Handle options for Wurmkompost."""
+    """Handle options for Wurmkompost.
 
-    def __init__(self, config_entry) -> None:
-        self.config_entry = config_entry
+    self.config_entry is provided by Home Assistant (read-only since 2024.11).
+    """
 
     async def async_step_init(self, user_input: dict | None = None):
         temp_entities = _friendly_entity_map(self.hass, "sensor", temperature_only=True)

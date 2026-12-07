@@ -1,6 +1,10 @@
 from __future__ import annotations
 
-from homeassistant.components.sensor import SensorDeviceClass, SensorEntity
+from homeassistant.components.sensor import (
+    SensorDeviceClass,
+    SensorEntity,
+    SensorStateClass,
+)
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import PERCENTAGE, UnitOfTemperature
 from homeassistant.core import HomeAssistant
@@ -40,6 +44,7 @@ async def async_setup_entry(
 
 class WurmCurrentTemperatureSensor(WurmKompostEntity, SensorEntity):
     _attr_device_class = SensorDeviceClass.TEMPERATURE
+    _attr_state_class = SensorStateClass.MEASUREMENT
     _attr_native_unit_of_measurement = UnitOfTemperature.CELSIUS
     _attr_suggested_display_precision = 1
 
@@ -64,6 +69,7 @@ class WurmCurrentTemperatureSensor(WurmKompostEntity, SensorEntity):
 
 class WurmCurrentHumiditySensor(WurmKompostEntity, SensorEntity):
     _attr_device_class = SensorDeviceClass.HUMIDITY
+    _attr_state_class = SensorStateClass.MEASUREMENT
     _attr_native_unit_of_measurement = PERCENTAGE
     _attr_suggested_display_precision = 1
 
@@ -224,6 +230,7 @@ class WurmForecastWarningSensor(WurmKompostEntity, SensorEntity):
 
 class WurmForecastMinSensor(WurmKompostEntity, SensorEntity):
     _attr_device_class = SensorDeviceClass.TEMPERATURE
+    _attr_state_class = SensorStateClass.MEASUREMENT
     _attr_native_unit_of_measurement = UnitOfTemperature.CELSIUS
     _attr_suggested_display_precision = 1
 
@@ -245,6 +252,7 @@ class WurmForecastMinSensor(WurmKompostEntity, SensorEntity):
 
 class WurmForecastMaxSensor(WurmKompostEntity, SensorEntity):
     _attr_device_class = SensorDeviceClass.TEMPERATURE
+    _attr_state_class = SensorStateClass.MEASUREMENT
     _attr_native_unit_of_measurement = UnitOfTemperature.CELSIUS
     _attr_suggested_display_precision = 1
 
